@@ -230,18 +230,14 @@ export const CAMPUS_INFO = {
     {
       display: '+91 99045 41491',
       href: 'tel:+919904541491',
-      whatsappHref:
-        'https://wa.me/919904541491?text=Hello%20BaaMaa%E2%80%99s%20Boutique%20Preschool%2C%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20Admissions%202027-28.',
     },
     {
       display: '+91 81280 22122',
       href: 'tel:+918128022122',
-      whatsappHref:
-        'https://wa.me/918128022122?text=Hello%20BaaMaa%E2%80%99s%20Boutique%20Preschool%2C%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20Admissions%202027-28.',
     },
   ],
-  whatsappHref:
-    'https://wa.me/919904541491?text=Hello%20BaaMaa%E2%80%99s%20Boutique%20Preschool%2C%20I%20would%20like%20to%20book%20a%20campus%20visit%20for%20Admissions%202027-28.',
+  whatsappNumber: '919904541491',
+  whatsappHref: 'https://wa.me/919904541491',
   email: 'admissions@baamaaspreschool.in',
 };
 

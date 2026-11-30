@@ -20,6 +20,21 @@ import { BrandMark } from './BrandMark';
 
 const PROGRAM_OPTIONS = PROGRAMS.map((p) => `${p.name} (${p.ageGroup})`);
 
+function buildInquiryWhatsAppUrl(record) {
+  const message = [
+    'Hello BaaMaa’s Boutique Preschool,',
+    'I would like to book a Campus Visit (Admissions 2027–28).',
+    '',
+    `Parent Name: ${record.parentName.trim()}`,
+    `Child's Name & Age: ${record.childNameAndAge.trim()}`,
+    `Mobile Number: ${record.mobileNumber.trim()}`,
+    `Selected Program: ${record.program}`,
+    `Preferred Visit Day: ${record.preferredVisitDay}`,
+  ].join('\n');
+
+  return `${CAMPUS_INFO.whatsappHref}?text=${encodeURIComponent(message)}`;
+}
+
 export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
   const [formData, setFormData] = useState({
     parentName: '',
@@ -71,7 +86,10 @@ export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
       return;
     }
     setErrors({});
-    setSubmittedRecord({ ...formData });
+    const record = { ...formData };
+    const whatsappUrl = buildInquiryWhatsAppUrl(record);
+    setSubmittedRecord({ ...record, whatsappUrl });
+    window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
   };
 
   const handleReset = () => {
@@ -164,24 +182,15 @@ export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
               </div>
 
               {/* Prominent Green WhatsApp Quick-Action */}
-              <div className="mt-7 flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3">
+              <div className="mt-7">
                 <a
-                  href={CAMPUS_INFO.phones[0].whatsappHref}
+                  href={CAMPUS_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2.5 rounded-full bg-[#16A34A] px-6 py-3.5 text-sm sm:text-base font-bold text-white shadow-lg shadow-[#16A34A]/25 hover:bg-[#15803D] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#16A34A] px-7 py-4 text-base font-bold text-white shadow-lg shadow-[#16A34A]/25 hover:bg-[#15803D] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
                 >
                   <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
                   <span>Chat on WhatsApp</span>
-                </a>
-                <a
-                  href={CAMPUS_INFO.phones[1].whatsappHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center justify-center gap-2 rounded-full border-2 border-[#16A34A]/30 bg-white px-5 py-3 text-sm font-bold text-[#15803D] shadow-xs hover:bg-[#16A34A]/10 hover:border-[#16A34A] transition-all duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
-                >
-                  <MessageCircle className="h-4 w-4 shrink-0" aria-hidden="true" />
-                  <span>{CAMPUS_INFO.phones[1].display}</span>
                 </a>
               </div>
             </div>
@@ -215,13 +224,13 @@ export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
                     </p>
                     <div className="mt-7 flex flex-col sm:flex-row gap-3">
                       <a
-                        href={CAMPUS_INFO.whatsappHref}
+                        href={submittedRecord.whatsappUrl}
                         target="_blank"
                         rel="noopener noreferrer"
                         className="inline-flex items-center justify-center gap-2 rounded-full bg-[#16A34A] px-6 py-3 text-sm font-bold text-white hover:bg-[#15803D] transition-colors"
                       >
                         <MessageCircle className="h-4 w-4" aria-hidden="true" />
-                        <span>Message Us on WhatsApp</span>
+                        <span>Open Inquiry in WhatsApp</span>
                       </a>
                       <button
                         type="button"
