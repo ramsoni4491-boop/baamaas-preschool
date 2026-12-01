@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
+  ArrowRight,
   CheckCircle2,
   Clock,
   Instagram,
@@ -17,6 +19,7 @@ import {
   VISIT_DAY_OPTIONS,
 } from './preschoolData';
 import { BrandMark } from './BrandMark';
+import { Reveal, ShimmerOverlay, SOFT_SPRING } from './MotionPrimitives';
 
 const PROGRAM_OPTIONS = PROGRAMS.map((p) => `${p.name} (${p.ageGroup})`);
 
@@ -105,11 +108,11 @@ export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
 
   return (
     <>
-      <section id="inquiry" className="bg-[#FFFDF9] py-16 sm:py-24 border-t border-slate-100">
+      <section id="inquiry" className="bg-[#FFFDF9]/95 py-16 sm:py-24 border-t border-slate-100">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-12 items-start">
             {/* Left Column: Campus Details */}
-            <div className="lg:col-span-5">
+            <Reveal className="lg:col-span-5">
               <span className="inline-flex items-center gap-1.5 rounded-full bg-[#F59E0B]/15 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#92400E]">
                 <Sparkles className="h-3.5 w-3.5 text-[#F59E0B]" aria-hidden="true" />
                 <span>Admissions 2027–28</span>
@@ -183,20 +186,28 @@ export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
 
               {/* Prominent Green WhatsApp Quick-Action */}
               <div className="mt-7">
-                <a
+                <motion.a
                   href={CAMPUS_INFO.whatsappHref}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#16A34A] px-7 py-4 text-base font-bold text-white shadow-lg shadow-[#16A34A]/25 hover:bg-[#15803D] transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
+                  whileHover={{ scale: 1.03, y: -2 }}
+                  whileTap={{ scale: 0.96 }}
+                  transition={SOFT_SPRING}
+                  className="group relative overflow-hidden inline-flex w-full sm:w-auto items-center justify-center gap-2.5 rounded-full bg-[#16A34A] px-7 py-4 text-base font-bold text-white shadow-lg shadow-[#16A34A]/25 hover:bg-[#15803D] transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#16A34A] focus-visible:ring-offset-2"
                 >
-                  <MessageCircle className="h-5 w-5 shrink-0" aria-hidden="true" />
-                  <span>Chat on WhatsApp</span>
-                </a>
+                  <ShimmerOverlay />
+                  <MessageCircle className="relative z-10 h-5 w-5 shrink-0" aria-hidden="true" />
+                  <span className="relative z-10">Chat on WhatsApp</span>
+                  <ArrowRight
+                    className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
+                </motion.a>
               </div>
-            </div>
+            </Reveal>
 
             {/* Right Column: Validated Inquiry Form */}
-            <div className="lg:col-span-7">
+            <Reveal delay={0.12} className="lg:col-span-7">
               <div className="rounded-3xl bg-white p-6 sm:p-9 shadow-[0_20px_50px_rgb(30,41,59,0.08)] ring-1 ring-slate-200/80">
                 {submittedRecord ? (
                   <div
@@ -390,17 +401,25 @@ export function InquiryFooterSection({ selectedProgram, onProgramChange }) {
                       </select>
                     </div>
 
-                    <button
+                    <motion.button
                       type="submit"
-                      className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-7 py-4 text-base font-bold text-[#1E293B] shadow-lg shadow-[#F59E0B]/25 hover:bg-[#D97706] hover:text-white transition-all duration-200 hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
+                      whileHover={{ scale: 1.02, y: -2 }}
+                      whileTap={{ scale: 0.97 }}
+                      transition={SOFT_SPRING}
+                      className="group relative overflow-hidden inline-flex w-full items-center justify-center gap-2 rounded-full bg-[#F59E0B] px-7 py-4 text-base font-bold text-[#1E293B] shadow-lg shadow-[#F59E0B]/25 hover:bg-[#D97706] hover:text-white transition-colors duration-200 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#F59E0B] focus-visible:ring-offset-2"
                     >
-                      <Send className="h-4 w-4" aria-hidden="true" />
-                      <span>Confirm Campus Visit Request</span>
-                    </button>
+                      <ShimmerOverlay />
+                      <Send className="relative z-10 h-4 w-4" aria-hidden="true" />
+                      <span className="relative z-10">Confirm Campus Visit Request</span>
+                      <ArrowRight
+                        className="relative z-10 h-4 w-4 transition-transform duration-200 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </motion.button>
                   </form>
                 )}
               </div>
-            </div>
+            </Reveal>
           </div>
         </div>
       </section>

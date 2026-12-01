@@ -1,3 +1,41 @@
+import galleryClassroom1 from './classroom.jpg';
+import galleryClassroom2 from './classroom2.jpg';
+import galleryClassroom3 from './classroom3.jpg';
+import galleryArtClass from './art-class.jpg';
+import galleryPlayArea1 from './play-area.jpg';
+import galleryPlayArea2 from './play-area2.jpg';
+import galleryAfterschool1 from './afterschool.jpg';
+import galleryAfterschool2 from './afterschool2.jpg';
+import galleryAfterschool3 from './afterschool3.jpg';
+import tourImg1 from './image-1.jpg';
+import tourImg2 from './image-2.jpg';
+import tourImg3 from './image-3.jpg';
+import tourImg4 from './image-4.jpg';
+import tourImg5 from './image-5.jpg';
+import tourImg6 from './image-6.jpg';
+import tourImg7 from './image-7.jpg';
+import tourImg8 from './image-8.jpg';
+import tourImg9 from './image-9.jpg';
+import tourImg10 from './image-10.jpg';
+import tourImg11 from './image-11.jpg';
+import tourImg12 from './image-12.jpg';
+import tourImg13 from './image-13.jpg';
+import tourImg14 from './image-14.jpg';
+import tourImg15 from './image-15.jpg';
+import tourImg16 from './image-16.jpg';
+import tourImg17 from './image-17.jpg';
+import tourImg18 from './image-18.jpg';
+import tourImg19 from './image-19.jpg';
+import tourImg20 from './image-20.jpg';
+import tourImg21 from './image-21.jpg';
+import tourImg22 from './image-22.jpg';
+import tourImg23 from './image-23.jpg';
+import tourImg24 from './image-24.jpg';
+import tourImg25 from './image-25.jpg';
+import tourImg26 from './image-26.jpg';
+
+const TOUR_IMAGES = [tourImg1, tourImg2, tourImg3, tourImg4, tourImg5, tourImg6, tourImg7, tourImg8, tourImg9, tourImg10, tourImg11, tourImg12, tourImg13, tourImg14, tourImg15, tourImg16, tourImg17, tourImg18, tourImg19, tourImg20, tourImg21, tourImg22, tourImg23, tourImg24, tourImg25, tourImg26];
+
 export const NAV_LINKS = [
   { label: 'Philosophy', href: '#philosophy' },
   { label: 'Programs', href: '#programs' },
@@ -221,6 +259,81 @@ export const FAQS = [
       'Yes, we strongly encourage it! We invite parents and children for a scheduled personal tour and relaxed play interaction so you can experience our atmosphere, meet the teachers, and watch how comfortably your child responds before deciding.',
   },
 ];
+
+export const CAMPUS_GALLERY = [
+  {
+    id: 'classroom-1',
+    src: galleryClassroom1,
+    caption: 'Our Bright Classroom — Tactile Wooden Puzzles',
+    category: 'Classrooms',
+    objectPosition: 'object-[center_20%]',
+  },
+  {
+    id: 'classroom-2',
+    src: galleryClassroom2,
+    caption: 'Small-Group Guided Study Tables',
+    category: 'Classrooms',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'classroom-3',
+    src: galleryClassroom3,
+    caption: 'Interactive Educator-Led Circle Learning',
+    category: 'Classrooms',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'art-class',
+    src: galleryArtClass,
+    caption: 'Creative Art & Crayon Expression Class',
+    category: 'Play & Art',
+    objectPosition: 'object-[center_20%]',
+  },
+  {
+    id: 'play-area-1',
+    src: galleryPlayArea1,
+    caption: 'Active Play Area & Team Movement Games',
+    category: 'Play & Art',
+    objectPosition: 'object-[center_20%]',
+  },
+  {
+    id: 'play-area-2',
+    src: galleryPlayArea2,
+    caption: 'Vibrant Mural Play Hall at Sanskruti S-Square',
+    category: 'Play & Art',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'afterschool-1',
+    src: galleryAfterschool1,
+    caption: 'Sunlit After-School Worksheet & Reading Hall',
+    category: 'After-School',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'afterschool-2',
+    src: galleryAfterschool2,
+    caption: 'After-School Afternoon Circle & Bonding',
+    category: 'After-School',
+    objectPosition: 'object-center',
+  },
+  {
+    id: 'afterschool-3',
+    src: galleryAfterschool3,
+    caption: 'Calm Mindfulness & Focus Routine',
+    category: 'After-School',
+    objectPosition: 'object-center',
+  },
+];
+
+export const CAMPUS_TOUR_PHOTOS = Array.from({ length: 26 }, (_, index) => {
+  const num = index + 1;
+  return {
+    id: `campus-tour-${num}`,
+    src: TOUR_IMAGES[index],
+    alt: `BaaMaa’s Boutique Preschool Campus Tour photo ${num}`,
+  };
+});
 
 export const CAMPUS_INFO = {
   addressLine1: '2nd & 3rd Floor, Sanskruti S-Square,',

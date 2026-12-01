@@ -1,6 +1,8 @@
 import { useState } from 'react';
+import { motion } from 'framer-motion';
 import { ChevronDown, HelpCircle } from 'lucide-react';
 import { FAQS } from './preschoolData';
+import { Reveal, VIEWPORT_CONFIG } from './MotionPrimitives';
 
 export function FaqSection() {
   const [openId, setOpenId] = useState(FAQS[0].id);
@@ -10,9 +12,9 @@ export function FaqSection() {
   };
 
   return (
-    <section id="faq" className="bg-white py-16 sm:py-24 border-t border-slate-100">
+    <section id="faq" className="bg-white/90 py-16 sm:py-24 border-t border-slate-100">
       <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
-        <div className="text-center">
+        <Reveal className="text-center">
           <span className="inline-flex items-center gap-1.5 rounded-full bg-[#0284C7]/10 px-4 py-1.5 text-xs font-bold uppercase tracking-wider text-[#0284C7]">
             <HelpCircle className="h-3.5 w-3.5" aria-hidden="true" />
             <span>Parent Questions Answered</span>
@@ -23,17 +25,21 @@ export function FaqSection() {
           <p className="mt-3 text-base sm:text-lg text-[#334155]">
             Everything Visnagar parents ask before booking their first campus tour.
           </p>
-        </div>
+        </Reveal>
 
         <div className="mt-10 space-y-3.5">
-          {FAQS.map((faq) => {
+          {FAQS.map((faq, idx) => {
             const isOpen = openId === faq.id;
             const panelId = `faq-panel-${faq.id}`;
             const buttonId = `faq-button-${faq.id}`;
 
             return (
-              <div
+              <motion.div
                 key={faq.id}
+                initial={{ opacity: 0, y: 18 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={VIEWPORT_CONFIG}
+                transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.22, 1, 0.36, 1] }}
                 className={`rounded-2xl border transition-colors duration-200 ${
                   isOpen
                     ? 'border-[#0284C7]/35 bg-[#FFFDF9] shadow-sm'
@@ -83,7 +89,7 @@ export function FaqSection() {
                     </p>
                   </div>
                 </div>
-              </div>
+              </motion.div>
             );
           })}
         </div>
